@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuais - Sistema Integra Inicial</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-logo">🔐 Integra Inicial</h2>
+        </div>
+        <nav>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="usuarios.html">👥 Usuários</a></li>
+                <li><a href="processos.html">📋 Processos</a></li>
+                <li><a href="manuais.html" class="ativo">📚 Manuais</a></li>
+                <li><a href="#" id="btnSair">🚪 Sair</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1>📚 Gestão de Manuais</h1>
+            <span class="header-user" id="usuarioLogado">Carregando...</span>
+        </header>
+
+        <div class="card">
+            <div class="table-toolbar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="buscaManual" placeholder="Buscar manual...">
+                </div>
+                <button id="btnNovoManual" class="btn btn-primario" style="display: none;">
+                    ➕ Novo Manual
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Tipo</th>
+                            <th>Data Atualização</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaManuais"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sistema Integra Inicial</p>
+        </footer>
+    </main>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+            if (!usuario) window.location.href = 'login.html';
+
+            document.getElementById('usuarioLogado').textContent = `Bem-vindo(a), ${usuario.cargo}!`;
+
+            // Permissão: Admin, Direção, Gerência
+            const permitidos = ['Administrador', 'Direção', 'Gerência'];
+            if (permitidos.includes(usuario.cargo)) {
+                document.getElementById('btnNovoManual').style.display = 'block';
+            }
+
+            // Dados Simulados
+            const manuais = [
+                { titulo: 'Manual de Procedimentos Operacionais', tipo: 'PDF', data: '10/04/2026' },
+                { titulo: 'Política de Segurança da Informação', tipo: 'PDF', data: '05/01/2026' },
+                { titulo: 'Guia do Novo Colaborador', tipo: 'Video', data: '15/03/2026' }
+            ];
+
+            const tbody = document.getElementById('tabelaManuais');
+            tbody.innerHTML = manuais.map(m => `
+                <tr>
+                    <td><strong>📄 ${m.titulo}</strong></td>
+                    <td><span class="badge badge-ativo">${m.tipo}</span></td>
+                    <td>${m.data}</td>
+                    <td>
+                        <button class="action-btn btn-editar" title="Editar">✏️</button>
+                        <button class="action-btn btn-excluir" title="Excluir">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

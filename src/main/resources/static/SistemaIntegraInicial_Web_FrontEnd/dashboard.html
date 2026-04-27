@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Integra Inicial</title>
+    
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- CSS Específico do Dashboard -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-logo">🔐 Integra Inicial</h2>
+        </div>
+        
+        <nav>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="ativo">🏠 Dashboard</a></li>
+                <li><a href="usuarios.html" id="menuUsuarios" class="desabilitado">👥 Usuários</a></li>
+                <li><a href="processos.html" id="menuProcessos" class="desabilitado">📋 Processos</a></li>
+                <li><a href="manuais.html" id="menuManuais" class="desabilitado">📚 Manuais</a></li>
+                <li><a href="#" id="btnSair">🚪 Sair</a></li>
+            </ul>
+        </nav>
+    </aside>
+    
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1>📊 Visão Geral</h1>
+            <span class="header-user" id="usuarioLogado">Bem-vindo(a), [Cargo]!</span>
+        </header>
+        
+        <!-- Cards de Métricas -->
+        <div class="metrics-grid">
+            <div class="metric-card metric-processos">
+                <div class="metric-icon">📋</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="totalProcessos">15</span>
+                    <span class="metric-label">Total de Processos</span>
+                </div>
+            </div>
+            
+            <div class="metric-card metric-usuarios">
+                <div class="metric-icon">👥</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="totalUsuarios">5</span>
+                    <span class="metric-label">Usuários Ativos</span>
+                </div>
+            </div>
+            
+            <div class="metric-card metric-pendentes">
+                <div class="metric-icon">⏳</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="tarefasPendentes">3</span>
+                    <span class="metric-label">Tarefas Pendentes</span>
+                </div>
+            </div>
+            
+            <div class="metric-card metric-manuais">
+                <div class="metric-icon">📚</div>
+                <div class="metric-info">
+                    <span class="metric-value">8</span>
+                    <span class="metric-label">Manuais Disponíveis</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Acesso Rápido -->
+        <div class="card">
+            <h3 class="card-title">⚡ Acesso Rápido</h3>
+            <div class="quick-actions">
+                <a href="processos.html" class="btn btn-secundario" id="btnAcessoProcessos">
+                    📋 Gerenciar Processos
+                </a>
+                <a href="usuarios.html" class="btn btn-secundario" id="btnAcessoUsuarios">
+                    👥 Gerenciar Usuários
+                </a>
+                <a href="manuais.html" class="btn btn-secundario" id="btnAcessoManuais">
+                    📚 Acessar Manuais
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tabela de Processos Recentes -->
+        <div class="card">
+            <h3 class="card-title">📋 Processos Recentes</h3>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Descrição</th>
+                            <th>Setor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaProcessos">
+                        <!-- Dados serão inseridos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Rodapé -->
+        <footer class="footer">
+            <p>&copy; 2026 Sistema Integra Inicial - Desenvolvido por Marjori Barros</p>
+        </footer>
+    </main>
+    
+    <!-- JavaScript de Navegação -->
+    <script src="assets/js/navigation.js"></script>
+    
+    <!-- JavaScript Específico do Dashboard -->
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

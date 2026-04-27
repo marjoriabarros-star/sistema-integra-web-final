@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema Integra Inicial</title>
+    
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- CSS Específico do Login -->
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Card de Login -->
+        <div class="login-card">
+            <!-- Logo e Título -->
+            <div class="login-header">
+                <h1 class="login-logo">🔐 Sistema Integra Inicial</h1>
+                <p class="login-subtitle">Acesse sua conta para continuar</p>
+            </div>
+            
+            <!-- Formulário -->
+            <form id="formLogin" class="login-form" novalidate>
+                <!-- Campo Email -->
+                <div class="form-group">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="seu.email@empresa.com"
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-error" id="emailError">
+                        Por favor, insira um e-mail válido
+                    </span>
+                </div>
+                
+                <!-- Campo Senha -->
+                <div class="form-group">
+                    <label for="senha" class="form-label">Senha</label>
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        name="senha" 
+                        class="form-input" 
+                        placeholder="••••••••"
+                        required
+                        minlength="6"
+                        autocomplete="current-password"
+                    >
+                    <span class="form-error" id="senhaError">
+                        A senha deve ter pelo menos 6 caracteres
+                    </span>
+                </div>
+                
+                <!-- Mensagem de Erro Geral -->
+                <div class="alert alert-erro" id="mensagemErro" style="display: none;">
+                    E-mail ou senha inválidos. Tente novamente.
+                </div>
+                
+                <!-- Botão de Login -->
+                <button type="submit" class="btn btn-primario btn-block">
+                    Entrar no Sistema
+                </button>
+            </form>
+            
+            <!-- Links Adicionais -->
+            <div class="login-footer">
+                <a href="#" class="link-esqueci">Esqueceu a senha?</a>
+            </div>
+        </div>
+        
+        <!-- Rodapé -->
+        <footer class="login-footer-info">
+            <p>&copy; 2026 Sistema Integra Inicial - Todos os direitos reservados</p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript de Validações -->
+    <script src="assets/js/validations.js"></script>
+    
+    <!-- JavaScript Específico do Login -->
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

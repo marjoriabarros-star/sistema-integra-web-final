@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; url=login.html">
+    <title>Sistema Integra Inicial</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #6a4c93, #9370db);
+            color: white;
+            text-align: center;
+        }
+        .loading {
+            font-size: 1.2rem;
+        }
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        🔐 Redirecionando para o login
+    </div>
+    
+    <script>
+        // Fallback caso o meta refresh não funcione
+        setTimeout(function() {
+            window.location.href = 'login.html';
+        }, 100);
+    </script>
+</body>
+</html>

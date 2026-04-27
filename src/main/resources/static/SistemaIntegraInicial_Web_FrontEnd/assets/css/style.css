@@ -1,0 +1,398 @@
+/* =========================================
+   SISTEMA INTEGRA INICIAL - ESTILOS GLOBAIS
+   Arquivo: assets/css/style.css
+   Autor: Marjori Barros
+   ========================================= */
+
+/* --- Reset Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Variáveis de Cores (Tema Roxo) --- */
+:root {
+    --roxo-primario: #6a4c93;
+    --roxo-secundario: #7d5aaa;
+    --roxo-claro: #9370db;
+    --roxo-muito-claro: #e6e1f0;
+    --branco: #ffffff;
+    --cinzo-claro: #f5f5f5;
+    --texto-escuro: #3c2d55;
+    --sucesso: #28a745;
+    --erro: #dc3545;
+    --aviso: #ffc107;
+}
+
+/* --- Configurações Gerais --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--roxo-muito-claro);
+    color: var(--texto-escuro);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- Container Centralizado --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Cabeçalho --- */
+.header {
+    background: linear-gradient(135deg, var(--roxo-primario), var(--roxo-secundario));
+    color: var(--branco);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Kristen ITC', cursive;
+}
+
+.header-user {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* --- Botões --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primario {
+    background-color: var(--roxo-primario);
+    color: var(--branco);
+}
+
+.btn-primario:hover {
+    background-color: var(--roxo-secundario);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(106, 76, 147, 0.4);
+}
+
+.btn-secundario {
+    background-color: var(--branco);
+    color: var(--roxo-primario);
+    border: 2px solid var(--roxo-primario);
+}
+
+.btn-secundario:hover {
+    background-color: var(--roxo-primario);
+    color: var(--branco);
+}
+
+.btn-desabilitado {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+}
+
+.btn-desabilitado:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--roxo-primario);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--roxo-muito-claro);
+}
+
+/* --- Formulários --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--texto-escuro);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--roxo-muito-claro);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--roxo-primario);
+    box-shadow: 0 0 0 3px rgba(106, 76, 147, 0.1);
+}
+
+.form-input.error {
+    border-color: var(--erro);
+}
+
+.form-error {
+    color: var(--erro);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-error.visible {
+    display: block;
+}
+
+/* --- Mensagens de Alerta --- */
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-sucesso {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 4px solid var(--sucesso);
+}
+
+.alert-erro {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid var(--erro);
+}
+
+.alert-aviso {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left: 4px solid var(--aviso);
+}
+
+/* --- Tabela --- */
+.table-container {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--branco);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.table th {
+    background-color: var(--roxo-primario);
+    color: var(--branco);
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--roxo-muito-claro);
+}
+
+.table tr:hover {
+    background-color: var(--roxo-muito-claro);
+}
+
+/* --- Menu Lateral --- */
+.sidebar {
+    background: linear-gradient(180deg, var(--roxo-primario), var(--roxo-secundario));
+    color: var(--branco);
+    width: 250px;
+    min-height: 100vh;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin-top: 40px;
+}
+
+.sidebar-menu li {
+    margin-bottom: 10px;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--branco);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.ativo {
+    background-color: rgba(255,255,255,0.2);
+}
+
+.sidebar-menu a.desabilitado {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- Conteúdo Principal --- */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* --- Rodapé --- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-escuro);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        min-height: auto;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    /* =========================================
+   ESTILOS ESPECÍFICOS PARA TABELAS DE GESTÃO
+   ========================================= */
+
+/* Barra de Ferramentas da Tabela (Busca + Botão Novo) */
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 2px solid var(--roxo-muito-claro);
+    border-radius: 25px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--roxo-primario);
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 1.1rem;
+}
+
+/* Botões de Ação na Tabela (Editar/Excluir) */
+.action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    transition: opacity 0.2s;
+}
+
+.btn-editar {
+    background-color: var(--aviso);
+    color: #333;
+}
+
+.btn-excluir {
+    background-color: var(--erro);
+    color: white;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+/* Badge de Status na Tabela */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-ativo {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-inativo {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+}

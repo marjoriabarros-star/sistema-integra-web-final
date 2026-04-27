@@ -1,0 +1,133 @@
+/* =========================================
+   TELA DE LOGIN - ESTILOS ESPECÍFICOS
+   Arquivo: assets/css/login.css
+   ========================================= */
+
+/* Container Centralizado */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #6a4c93 0%, #9370db 50%, #e6e1f0 100%);
+}
+
+/* Card de Login */
+.login-card {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cabeçalho do Login */
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: 'Kristen ITC', cursive;
+    color: var(--roxo-primario);
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: var(--texto-escuro);
+    opacity: 0.8;
+    font-size: 1rem;
+}
+
+/* Formulário de Login */
+.login-form {
+    margin-bottom: 25px;
+}
+
+/* Botão em Largura Total */
+.btn-block {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+}
+
+/* Rodapé do Card */
+.login-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--roxo-muito-claro);
+}
+
+.link-esqueci {
+    color: var(--roxo-primario);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.link-esqueci:hover {
+    color: var(--roxo-secundario);
+    text-decoration: underline;
+}
+
+/* Rodapé da Página */
+.login-footer-info {
+    margin-top: 30px;
+    color: var(--branco);
+    opacity: 0.9;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Efeitos de Foco nos Inputs */
+.form-input:focus {
+    border-color: var(--roxo-primario);
+    box-shadow: 0 0 0 4px rgba(106, 76, 147, 0.15);
+}
+
+/* Mensagem de Erro */
+.form-error {
+    color: var(--erro);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-error.visible {
+    display: block;
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 25px;
+    }
+    
+    .login-logo {
+        font-size: 1.5rem;
+    }
+}

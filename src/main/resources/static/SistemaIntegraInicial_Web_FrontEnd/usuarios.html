@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Sistema Integra Inicial</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Menu Lateral -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-logo">🔐 Integra Inicial</h2>
+        </div>
+        <nav>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="usuarios.html" class="ativo">👥 Usuários</a></li>
+                <li><a href="processos.html">📋 Processos</a></li>
+                <li><a href="manuais.html">📚 Manuais</a></li>
+                <li><a href="#" id="btnSair">🚪 Sair</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <header class="header">
+            <h1>👥 Gestão de Usuários</h1>
+            <span class="header-user" id="usuarioLogado">Carregando...</span>
+        </header>
+
+        <div class="card">
+            <!-- Barra de Ferramentas -->
+            <div class="table-toolbar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="buscaUsuario" placeholder="Buscar usuário por nome ou email...">
+                </div>
+                
+                <!-- Botão Novo (Controlado por JS) -->
+                <button id="btnNovoUsuario" class="btn btn-primario" style="display: none;">
+                    ➕ Novo Usuário
+                </button>
+            </div>
+
+            <!-- Tabela de Usuários -->
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Cargo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaUsuarios">
+                        <!-- Dados inseridos via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sistema Integra Inicial</p>
+        </footer>
+    </main>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+            if (!usuario) window.location.href = 'login.html';
+
+            document.getElementById('usuarioLogado').textContent = `Bem-vindo(a), ${usuario.cargo}!`;
+
+            // Controle de Permissões: Apenas Admin e Direção podem criar usuários
+            const btnNovo = document.getElementById('btnNovoUsuario');
+            if (usuario.cargo === 'Administrador' || usuario.cargo === 'Direção') {
+                btnNovo.style.display = 'block';
+            } else {
+                btnNovo.style.display = 'none';
+            }
+
+            // Dados Simulados
+            const usuarios = [
+                { nome: 'Ana Silva', email: 'ana@sistema.com', cargo: 'Administrador', status: 'ativo' },
+                { nome: 'Carlos Souza', email: 'carlos@sistema.com', cargo: 'Gerência', status: 'ativo' },
+                { nome: 'Julia Lima', email: 'julia@sistema.com', cargo: 'Analistas', status: 'inativo' }
+            ];
+
+            const tbody = document.getElementById('tabelaUsuarios');
+            tbody.innerHTML = usuarios.map(u => `
+                <tr>
+                    <td><strong>${u.nome}</strong></td>
+                    <td>${u.email}</td>
+                    <td>${u.cargo}</td>
+                    <td><span class="badge badge-${u.status}">${u.status}</span></td>
+                    <td>
+                        <button class="action-btn btn-editar" title="Editar">✏️</button>
+                        <button class="action-btn btn-excluir" title="Excluir">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
